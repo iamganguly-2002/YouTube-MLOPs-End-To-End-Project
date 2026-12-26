@@ -1,0 +1,5 @@
+boto3
+dvc[s3]
+nltk
+pandas
+scikit-learn

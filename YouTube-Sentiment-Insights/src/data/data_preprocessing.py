@@ -36,11 +36,11 @@ STOPWORD_FALLBACK = {
 
 
 def ensure_nltk_resources() -> None:
-    try:
-        nltk.download("wordnet", quiet=True)
-        nltk.download("stopwords", quiet=True)
-    except Exception as exc:
-        logger.warning("NLTK resource download failed; fallback preprocessing will be used: %s", exc)
+    for resource in ("corpora/stopwords", "corpora/wordnet"):
+        try:
+            nltk.data.find(resource)
+        except LookupError:
+            logger.info("NLTK resource %s is unavailable; built-in fallback will be used", resource)
 
 
 @lru_cache(maxsize=None)

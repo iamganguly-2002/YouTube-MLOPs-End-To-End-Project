@@ -75,13 +75,8 @@ target/
 # Jupyter NB Checkpoints
 .ipynb_checkpoints/
 
-# Keep raw and processed datasets out of Git; raw DVC pointer remains trackable
-/data/*
-!/data/raw/
-/data/raw/*
-!/data/raw/reddit.csv.dvc
-
-# Generated processed data
+# Keep dataset content out of Git; DVC metadata files remain trackable
+/data/raw/*.csv
 /data/processed/*.csv
 
 # Airflow runtime artifacts
