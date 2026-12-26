@@ -75,11 +75,22 @@ target/
 # Jupyter NB Checkpoints
 .ipynb_checkpoints/
 
-# Keep raw dataset files out of Git; track only the DVC pointer
+# Keep raw and processed datasets out of Git; raw DVC pointer remains trackable
 /data/*
 !/data/raw/
 /data/raw/*
 !/data/raw/reddit.csv.dvc
+
+# Generated processed data
+/data/processed/*.csv
+
+# Airflow runtime artifacts
+airflow/logs/
+airflow/plugins/
+
+# Credential files
+credentials.txt
+cridentials.txt
 
 # Mac OS-specific storage files
 .DS_Store
@@ -93,4 +104,3 @@ target/
 /lgbm_model.pkl
 /tfidf_vectorizer.pkl
 /experiment_info.json
-cridentials.txt

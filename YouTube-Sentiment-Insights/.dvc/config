@@ -1,9 +1,6 @@
 [core]
     remote = s3remote
     analytics = false
-    site_cache_dir = .dvc/tmp/cache
-['remote "myremote"']
-    url = s3://reddit-sentiment-mlops-indranil/dvc-storage
 ['remote "s3remote"']
     url = s3://reddit-sentiment-mlops-indranil/dvc
     region = ap-southeast-2
