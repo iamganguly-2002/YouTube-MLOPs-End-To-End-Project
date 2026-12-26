@@ -1,0 +1,5 @@
+outs:
+- md5: 38ee083169162dbac0cb07c80ac0f04e
+  size: 6888934
+  hash: md5
+  path: reddit.csv

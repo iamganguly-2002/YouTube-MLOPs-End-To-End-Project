@@ -75,8 +75,11 @@ target/
 # Jupyter NB Checkpoints
 .ipynb_checkpoints/
 
-# exclude data from source control by default
-/data/
+# Keep raw dataset files out of Git; track only the DVC pointer
+/data/*
+!/data/raw/
+/data/raw/*
+!/data/raw/reddit.csv.dvc
 
 # Mac OS-specific storage files
 .DS_Store
@@ -90,3 +93,4 @@ target/
 /lgbm_model.pkl
 /tfidf_vectorizer.pkl
 /experiment_info.json
+cridentials.txt
