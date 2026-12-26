@@ -4,11 +4,12 @@ import pickle
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 import mlflow
 
-# Set your remote tracking URI
-mlflow.set_tracking_uri("http://ec2-54-196-109-131.compute-1.amazonaws.com:5000/")
+from src.config import MLFLOW_MODEL_NAME, MLFLOW_TRACKING_URI
+
+mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
 
 @pytest.mark.parametrize("model_name, stage, holdout_data_path, vectorizer_path", [
-    ("yt_chrome_plugin_model", "staging", "data/interim/test_processed.csv", "tfidf_vectorizer.pkl"),  # Replace with your actual paths
+    (MLFLOW_MODEL_NAME, "staging", "data/processed/test_processed.csv", "tfidf_vectorizer.pkl"),
 ])
 def test_model_performance(model_name, stage, holdout_data_path, vectorizer_path):
     try:

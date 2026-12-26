@@ -2,11 +2,12 @@ import mlflow.pyfunc
 import pytest
 from mlflow.tracking import MlflowClient
 
-# Set your remote tracking URI
-mlflow.set_tracking_uri("http://ec2-54-196-109-131.compute-1.amazonaws.com:5000/")
+from src.config import MLFLOW_MODEL_NAME, MLFLOW_TRACKING_URI
+
+mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
 
 @pytest.mark.parametrize("model_name, stage", [
-    ("yt_chrome_plugin_model", "staging"),])
+    (MLFLOW_MODEL_NAME, "staging"),])
 def test_load_latest_staging_model(model_name, stage):
     client = MlflowClient()
     

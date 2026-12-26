@@ -6,7 +6,9 @@ import logging
 import os
 
 # Set up MLflow tracking URI
-mlflow.set_tracking_uri("http://ec2-54-167-108-249.compute-1.amazonaws.com:5000/")
+from src.config import MLFLOW_TRACKING_URI
+
+mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
 
 
 # logging configuration
@@ -65,9 +67,9 @@ def main():
     try:
         model_info_path = 'experiment_info.json'
         model_info = load_model_info(model_info_path)
-        
-        # model_name = "yt_chrome_plugin_model"
-        model_name = "my_model"
+
+        from src.config import MLFLOW_MODEL_NAME
+        model_name = MLFLOW_MODEL_NAME
         register_model(model_name, model_info)
     except Exception as e:
         logger.error('Failed to complete the model registration process: %s', e)

@@ -1,13 +1,14 @@
-import os
 import mlflow
 
+from src.config import MLFLOW_MODEL_NAME, MLFLOW_TRACKING_URI
+
+
 def promote_model():
-    # Set up AWS MLflow tracking URI
-    mlflow.set_tracking_uri("http://ec2-54-196-109-131.compute-1.amazonaws.com:5000/")
+    mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
 
     client = mlflow.MlflowClient()
 
-    model_name = "yt_chrome_plugin_model"
+    model_name = MLFLOW_MODEL_NAME
     # Get the latest version in staging
     latest_version_staging = client.get_latest_versions(model_name, stages=["Staging"])[0].version
 

@@ -127,9 +127,11 @@ def save_model_info(run_id: str, model_path: str, file_path: str) -> None:
 
 
 def main():
-    mlflow.set_tracking_uri("http://ec2-54-167-108-249.compute-1.amazonaws.com:5000/")
+    from src.config import MLFLOW_TRACKING_URI, MLFLOW_EXPERIMENT
 
-    mlflow.set_experiment('dvc-pipeline-runs')
+    mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
+
+    mlflow.set_experiment(MLFLOW_EXPERIMENT)
     
     with mlflow.start_run() as run:
         try:
@@ -146,7 +148,7 @@ def main():
             vectorizer = load_vectorizer(os.path.join(root_dir, 'tfidf_vectorizer.pkl'))
 
             # Load test data for signature inference
-            test_data = load_data(os.path.join(root_dir, 'data/interim/test_processed.csv'))
+            test_data = load_data(os.path.join(root_dir, 'data/processed/test_processed.csv'))
 
             # Prepare test data
             X_test_tfidf = vectorizer.transform(test_data['clean_comment'].values)

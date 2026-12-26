@@ -1,5 +1,12 @@
 data_ingestion:
+  s3_uri: s3://reddit-sentiment-mlops-indranil/datasets/reddit.csv
+  raw_data_path: data/raw/reddit.csv
+
+data_preprocessing:
   test_size: 0.20
+  random_state: 42
+  train_output: data/processed/train_processed.csv
+  test_output: data/processed/test_processed.csv
 
 model_building:
   ngram_range: [1, 3]  
